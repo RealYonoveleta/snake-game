@@ -1,0 +1,8 @@
+let FPS = 10;
+let GRID_SIZE = 25;
+let APPLE_AMOUNT = 1;
+
+const BGCOLOR = "#2B3C4F";
+const APPLE_COLOR = "#FF5A5F";
+const SNAKE_COLOR = "#7AEE6B";
+const SNAKE_HEAD_COLOR = "#59E04E";

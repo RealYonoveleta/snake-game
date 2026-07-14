@@ -1,0 +1,62 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <title>Snake</title>
+    <meta charset="UTF-8" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="menu">
+      <div class="menu-item">
+        <label for="fps">Fps</label>
+        <input type="number" id="fps" min="1" />
+      </div>
+
+      <div class="menu-item">
+        <label for="grid-size">Grid size</label>
+        <input type="number" id="grid-size" min="1" />
+      </div>
+
+      <div class="menu-item">
+        <label for="num-apples">Apples</label>
+        <input type="number" id="num-apples" min="1" />
+      </div>
+    </div>
+
+    <div id="cv-container">
+      <canvas id="cv"></canvas>
+    </div>
+
+    <div id="stats">
+      <div class="stat-item" id="score">
+        <span class="title">Score:</span>
+        <span class="value">0</span>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="config.js"></script>
+
+    <script src="canvas.js"></script>
+
+    <script src="utils.js"></script>
+    <script src="controls.js"></script>
+
+    <script src="apple.js"></script>
+    <script src="snake.js"></script>
+
+    <script src="appleManager.js"></script>
+
+    <script src="ui.js"></script>
+
+    <script src="mainScreen.js"></script>
+    <script src="game.js"></script>
+
+    <!-- MAIN -->
+    <script src="main.js"></script>
+
+    <script src="options.js"></script>
+  </body>
+</html>
