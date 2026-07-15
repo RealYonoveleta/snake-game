@@ -6,13 +6,12 @@ const SNAKE_KEY_MAP = {
 };
 
 class Part {
-  constructor(pos = { x: 0, y: 0 }, color = SNAKE_COLOR) {
+  constructor(pos = { x: 0, y: 0 }, type = "body") {
     this.pos = pos;
-    this.color = color;
+    this.type = type;
   }
 
   draw(cellSize) {
-    ctx.fillStyle = this.color;
     ctx.fillRect(
       this.pos.x * cellSize,
       this.pos.y * cellSize,
@@ -23,9 +22,10 @@ class Part {
 }
 
 class Snake {
-  constructor() {
+  constructor(colors) {
     this.body = [];
     this.speed = { x: 0, y: 0 };
+    this.colors = colors;
 
     makeControllable(this);
   }
@@ -34,7 +34,7 @@ class Snake {
     this.body = [];
     let rdPos = getRdPos();
 
-    this.head = new Part({ x: rdPos[0], y: rdPos[1] }, SNAKE_HEAD_COLOR);
+    this.head = new Part({ x: rdPos[0], y: rdPos[1] }, "head");
     this.body = [this.head];
   }
 
@@ -60,6 +60,7 @@ class Snake {
 
   draw(cellSize) {
     this.body.forEach((p) => {
+      ctx.fillStyle = this.colors[p.type];
       p.draw(cellSize);
     });
   }

@@ -1,6 +1,13 @@
+const gameState = {};
+
 let currentIntervalId = null;
 
-let game = new Game();
+function startInterval() {
+  if (currentIntervalId) clearInterval(currentIntervalId);
+  currentIntervalId = setInterval(loop, 1000 / FPS);
+}
+
+const game = new Game();
 game.start();
 
 function loop() {
@@ -18,11 +25,6 @@ function loop() {
 
   drawBackground();
   game.draw(CELL_SIZE);
-}
-
-function startInterval() {
-  if (currentIntervalId) clearInterval(currentIntervalId);
-  currentIntervalId = setInterval(loop, 1000 / FPS);
 }
 
 startInterval();

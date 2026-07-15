@@ -11,7 +11,7 @@ class Game {
   reset() {
     this.lost = false;
     this.score = 0;
-    this.snake = new Snake();
+    this.snake = new Snake(SNAKE_COLORS);
     this.appleManager = new AppleManager();
   }
 
@@ -27,7 +27,7 @@ class Game {
 
   _isSnakeOut() {
     const { x, y } = this.snake.head.pos;
-    return x < 0 || x > GRID_SIZE || y < 0 || y > GRID_SIZE;
+    return x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE;
   }
 
   update() {
@@ -44,5 +44,9 @@ class Game {
   draw(cellSize) {
     this.snake.draw(cellSize);
     this.appleManager.drawApples(cellSize);
+  }
+
+  isLost() {
+    return this.lost;
   }
 }
